@@ -8,15 +8,28 @@ use embassy_stm32::sai::{
     BitOrder, ClockStrobe, DataSize, FrameSyncOffset, FrameSyncPolarity, MasterClockDivider, Sai, word,
 };
 use embassy_stm32::time::Hertz;
-use embassy_stm32::{Config, bind_interrupts, dma, peripherals, sai};
+use embassy_stm32::{Config as ConfigStm32, bind_interrupts, dma, peripherals, sai, usb};
 use embassy_time::{Duration, Ticker};
 use embassy_stm32::dac::Dac;
 use panic_probe as _;
 use embassy_time::Instant;
 
+// USB "use"
+use embassy_usb::class::uac::device::SampleWidth; // for some reason we use some UAC shit for the UAC2. Not gonna ask
+use embassy_usb::{Builder, Config as ConfigUsb, UsbDeviceSpeed};
+
 bind_interrupts!(struct Irqs {
     DMA1_STREAM0   => dma::InterruptHandler<peripherals::DMA1_CH0>;
+    OTG_HS => usb::InterruptHandler<peripherals::USB_OTG_HS>;
 });
+
+const RATES: u32 = 48_000; // in the example it is an array with two choices
+const WIDTH: SampleWidth = SampleWidth::Width3Byte; // 3byte for 24bit samples, as per https://github.com/embassy-rs/embassy/blob/main/embassy-usb/src/class/uac/device/mod.rs
+const CHANNELS: u8 = 2; // Well I got two distinct out channel so I guess it works ?
+const FRAME: usize = WIDTH as usize * CHANNELS as usize;
+const SPEED: UsbDeviceSpeed = UsbDeviceSpeed::Full;
+
+
 /// Convert a captured u32 (24-bit two's complement, right-aligned,
 /// zero-extended into bits [31:24]) into a true signed sample.
 #[inline]
@@ -35,7 +48,7 @@ async  fn main(_spawner: Spawner){
 
     
 
-    let mut config = Config::default();{
+    let mut config = ConfigStm32::default();{
         use embassy_stm32::rcc::*;
         // HSE = 24.576
         config.rcc.hse = Some(Hse { freq: Hertz(25_000_000), mode: HseMode::Oscillator });

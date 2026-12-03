@@ -207,7 +207,7 @@ dependencies = [
 [[package]]
 name = "embassy-crypto"
 version = "0.1.0"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "defmt",
  "unitrait",
@@ -216,7 +216,7 @@ dependencies = [
 [[package]]
 name = "embassy-embedded-hal"
 version = "0.6.0"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "defmt",
  "embassy-futures",
@@ -232,7 +232,7 @@ dependencies = [
 [[package]]
 name = "embassy-executor"
 version = "0.10.0"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "cordyceps",
  "cortex-m",
@@ -247,7 +247,7 @@ dependencies = [
 [[package]]
 name = "embassy-executor-macros"
 version = "0.8.0"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -257,7 +257,7 @@ dependencies = [
 [[package]]
 name = "embassy-executor-timer-queue"
 version = "0.1.1"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "unitrait",
 ]
@@ -265,12 +265,12 @@ dependencies = [
 [[package]]
 name = "embassy-futures"
 version = "0.1.2"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 
 [[package]]
 name = "embassy-hal-internal"
 version = "0.5.0"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "cortex-m",
  "critical-section",
@@ -278,9 +278,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "embassy-net-driver-channel"
+version = "0.4.0"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+dependencies = [
+ "embassy-sync",
+ "xarxa-driver",
+]
+
+[[package]]
 name = "embassy-ptp-driver"
 version = "0.1.0"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "defmt",
 ]
@@ -288,7 +297,7 @@ dependencies = [
 [[package]]
 name = "embassy-stm32"
 version = "0.6.0"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "aligned",
  "bitflags 2.13.2",
@@ -332,7 +341,7 @@ dependencies = [
 [[package]]
 name = "embassy-sync"
 version = "0.8.0"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "critical-section",
  "defmt",
@@ -346,7 +355,7 @@ dependencies = [
 [[package]]
 name = "embassy-time"
 version = "0.5.1"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "critical-section",
  "defmt",
@@ -361,7 +370,7 @@ dependencies = [
 [[package]]
 name = "embassy-time-driver"
 version = "0.2.2"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "document-features",
 ]
@@ -369,16 +378,36 @@ dependencies = [
 [[package]]
 name = "embassy-time-queue-utils"
 version = "0.3.2"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "embassy-executor-timer-queue",
  "heapless",
 ]
 
 [[package]]
+name = "embassy-usb"
+version = "0.6.0"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+dependencies = [
+ "aligned",
+ "bitflags 2.13.2",
+ "block-device-driver",
+ "defmt",
+ "document-features",
+ "embassy-futures",
+ "embassy-net-driver-channel",
+ "embassy-sync",
+ "embassy-time",
+ "embassy-usb-driver",
+ "embedded-io-async",
+ "heapless",
+ "portable-atomic",
+]
+
+[[package]]
 name = "embassy-usb-driver"
 version = "0.3.0"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "defmt",
 ]
@@ -386,7 +415,7 @@ dependencies = [
 [[package]]
 name = "embassy-usb-synopsys-otg"
 version = "0.4.0"
-source = "git+https://github.com/embassy-rs/embassy#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
+source = "git+https://github.com/embassy-rs/embassy?rev=1b2965a#1b2965aa59d709c3218600e3be304e7bc23b8b8c"
 dependencies = [
  "critical-section",
  "defmt",
@@ -503,6 +532,7 @@ version = "0.9.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "411fdef4df93751117bd9ef8caa0e7f99c65dafec5bd84313eb8e2fdd75e32f2"
 dependencies = [
+ "defmt",
  "hash32",
  "stable_deref_trait",
 ]
@@ -687,6 +717,7 @@ dependencies = [
  "embassy-executor",
  "embassy-stm32",
  "embassy-time",
+ "embassy-usb",
  "embedded-io-async",
  "panic-probe",
 ]
